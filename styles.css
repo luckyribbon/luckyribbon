@@ -8,12 +8,18 @@
   --text-muted: #6b7280;
 
   --yotsuba-green: #65a30d;
-  --yotsuba-green-hover: #4d7c0f;
+  --yotsuba-green-dark: #4d7c0f;
   --yotsuba-orange: #fb923c;
   --yotsuba-gold: #d97706;
 
   --badge-bg: rgba(101, 163, 13, 0.12);
   --badge-text: #3f6212;
+  --badge-18-bg: rgba(239, 68, 68, 0.12);
+  --badge-18-text: #dc2626;
+
+  --btn-sec-bg: rgba(255, 247, 237, 0.9);
+  --btn-sec-hover: #ffedd5;
+  --btn-sec-border: rgba(217, 119, 6, 0.22);
 
   --shadow-card: 0 20px 45px rgba(217, 119, 6, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
   --toggle-bg: #fff7ed;
@@ -30,12 +36,18 @@
   --text-muted: #9ca3af;
 
   --yotsuba-green: #84cc16;
-  --yotsuba-green-hover: #65a30d;
+  --yotsuba-green-dark: #65a30d;
   --yotsuba-orange: #fb923c;
   --yotsuba-gold: #fbbf24;
 
   --badge-bg: rgba(132, 204, 22, 0.16);
   --badge-text: #bef264;
+  --badge-18-bg: rgba(248, 113, 113, 0.18);
+  --badge-18-text: #fca5a5;
+
+  --btn-sec-bg: rgba(31, 46, 37, 0.85);
+  --btn-sec-hover: rgba(42, 62, 50, 0.95);
+  --btn-sec-border: rgba(132, 204, 22, 0.22);
 
   --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(132, 204, 22, 0.08);
   --toggle-bg: #1f2e25;
@@ -128,9 +140,9 @@ body {
 
 /* Avatar */
 .avatar-wrapper {
-  width: 124px;
-  height: 124px;
-  margin: 0 auto 1.25rem;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.2rem;
   padding: 4px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--yotsuba-green), var(--yotsuba-gold), var(--yotsuba-orange));
@@ -146,18 +158,30 @@ body {
   border: 3px solid var(--bg-page);
 }
 
-/* Badge */
+/* Badges */
+.badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
 .badge {
   display: inline-block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  padding: 0.35rem 0.85rem;
+  padding: 0.32rem 0.78rem;
   border-radius: 999px;
   background: var(--badge-bg);
   color: var(--badge-text);
-  margin-bottom: 0.85rem;
+}
+
+.badge-18 {
+  background: var(--badge-18-bg);
+  color: var(--badge-18-text);
 }
 
 /* Typography */
@@ -165,67 +189,118 @@ body {
   font-size: 2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .subtitle {
   font-size: 1rem;
   font-weight: 500;
   color: var(--yotsuba-orange);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.15rem;
 }
 
 .bio {
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: 0.96rem;
+  line-height: 1.55;
   color: var(--text-secondary);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.6rem;
 }
 
 .bio .note {
-  margin-top: 0.45rem;
-  font-size: 0.88rem;
+  margin-top: 0.4rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
-/* Telegram CTA Button */
-.btn-telegram {
-  display: inline-flex;
+/* Links Stack */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
+  gap: 0.9rem;
   width: 100%;
-  padding: 0.95rem 1.5rem;
+  padding: 0.9rem 1.25rem;
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--yotsuba-green), #4d7c0f);
-  color: #ffffff;
+  text-decoration: none;
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.btn-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.btn-label {
   font-size: 1rem;
   font-weight: 600;
-  text-decoration: none;
+}
+
+.btn-sub {
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+
+/* Primary Telegram CTA */
+.btn-telegram {
+  background: linear-gradient(135deg, var(--yotsuba-green), var(--yotsuba-green-dark));
+  color: #ffffff;
   box-shadow: 0 10px 24px rgba(101, 163, 13, 0.32);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .btn-telegram:hover {
-  transform: translateY(-2px);
   box-shadow: 0 14px 28px rgba(101, 163, 13, 0.42);
   filter: brightness(1.05);
 }
 
-.btn-telegram:active {
-  transform: translateY(0);
+/* Secondary Buttons (Pixiv & X) */
+.btn-secondary {
+  background: var(--btn-sec-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--btn-sec-border);
 }
 
-.telegram-icon {
-  width: 22px;
-  height: 22px;
-  flex-shrink: 0;
+.btn-secondary:hover {
+  background: var(--btn-sec-hover);
+}
+
+.btn-secondary .btn-sub {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.pixiv-icon {
+  color: #0096fa;
+}
+
+.x-icon {
+  color: var(--text-primary);
 }
 
 /* Footer */
 .card-footer {
   margin-top: 1.5rem;
-  padding-top: 1.15rem;
+  padding-top: 1.1rem;
   border-top: 1px solid var(--border-card);
   font-size: 0.82rem;
   color: var(--text-muted);
@@ -243,8 +318,8 @@ body {
   }
 
   .avatar-wrapper {
-    width: 108px;
-    height: 108px;
+    width: 104px;
+    height: 104px;
   }
 
   .title {
