@@ -21,10 +21,15 @@
   --btn-sec-hover: #ffedd5;
   --btn-sec-border: rgba(217, 119, 6, 0.22);
 
+  --btn-sug-bg: rgba(251, 146, 60, 0.14);
+  --btn-sug-hover: rgba(251, 146, 60, 0.24);
+  --btn-sug-border: rgba(217, 119, 6, 0.35);
+
   --shadow-card: 0 20px 45px rgba(217, 119, 6, 0.12), 0 4px 12px rgba(0, 0, 0, 0.04);
   --toggle-bg: #fff7ed;
   --toggle-hover: #ffedd5;
   --toggle-color: #c2410c;
+  --modal-surface: #ffffff;
 }
 
 [data-theme="dark"] {
@@ -49,10 +54,15 @@
   --btn-sec-hover: rgba(42, 62, 50, 0.95);
   --btn-sec-border: rgba(132, 204, 22, 0.22);
 
+  --btn-sug-bg: rgba(251, 146, 60, 0.16);
+  --btn-sug-hover: rgba(251, 146, 60, 0.26);
+  --btn-sug-border: rgba(251, 191, 36, 0.35);
+
   --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(132, 204, 22, 0.08);
   --toggle-bg: #1f2e25;
   --toggle-hover: #2a3e32;
   --toggle-color: #fbbf24;
+  --modal-surface: #f8fafc;
 }
 
 * {
@@ -168,7 +178,10 @@ body {
 }
 
 .badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: inherit;
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -177,11 +190,23 @@ body {
   border-radius: 999px;
   background: var(--badge-bg);
   color: var(--badge-text);
+  border: 1px solid transparent;
 }
 
 .badge-18 {
   background: var(--badge-18-bg);
   color: var(--badge-18-text);
+}
+
+.badge-lang {
+  cursor: pointer;
+  border-color: var(--border-card);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.badge-lang:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
 }
 
 /* Typography */
@@ -226,8 +251,11 @@ body {
   width: 100%;
   padding: 0.9rem 1.25rem;
   border-radius: 16px;
+  font-family: inherit;
   text-decoration: none;
   text-align: left;
+  cursor: pointer;
+  border: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
 }
 
@@ -297,6 +325,26 @@ body {
   color: var(--text-primary);
 }
 
+/* Suggestions Button */
+.btn-suggestions {
+  background: var(--btn-sug-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--btn-sug-border);
+}
+
+.btn-suggestions:hover {
+  background: var(--btn-sug-hover);
+}
+
+.btn-suggestions .btn-sub {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.suggestions-icon {
+  color: var(--yotsuba-orange);
+}
+
 /* Footer */
 .card-footer {
   margin-top: 1.5rem;
@@ -304,6 +352,99 @@ body {
   border-top: 1px solid var(--border-card);
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 18, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem;
+  animation: slideUp 0.22s ease;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0 0.25rem;
+}
+
+.modal-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  background: var(--toggle-bg);
+  color: var(--text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover {
+  background: var(--toggle-hover);
+  transform: scale(1.06);
+}
+
+.modal-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.modal-body {
+  background: var(--modal-surface);
+  border-radius: 16px;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 /* Responsive */
@@ -324,5 +465,10 @@ body {
 
   .title {
     font-size: 1.75rem;
+  }
+
+  .modal-card {
+    padding: 1rem;
+    border-radius: 20px;
   }
 }
